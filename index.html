@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111722">
+  <meta name="description" content="Keegan Rake's open-world interactive developer portfolio.">
+  <title>Keegan Rake — Open World Portfolio</title>
+  <link rel="stylesheet" href="style.css?v=39">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.176.0/build/three.module.js"}}
+  </script>
+  <script type="module" src="script.js?v=39"></script>
+</head>
+<body>
+  <canvas id="world" aria-label="Interactive 3D portfolio city"></canvas>
+  <div class="cinematic-grade" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="identity" href="#" id="home-button" aria-label="Return to start">
+      <span>KR</span>
+      <strong>KEEGAN RAKE<small>OPEN-WORLD PORTFOLIO</small></strong>
+    </a>
+    <div class="district" id="district-name">DOWNTOWN</div>
+    <div class="top-actions">
+      <button id="sound-button" type="button" aria-label="Toggle sound">SOUND</button>
+      <button id="camera-button" type="button" aria-label="Switch camera">CAMERA</button>
+      <button id="pause-button" type="button" aria-label="Pause">II</button>
+    </div>
+  </header>
+
+  <nav class="portfolio-nav" aria-label="Portfolio navigation">
+    <button type="button" data-section="about">ABOUT</button>
+    <button type="button" data-section="projects">PROJECTS</button>
+    <button type="button" data-section="skills">SKILLS</button>
+    <button type="button" data-section="experience">EXPERIENCE</button>
+    <button type="button" data-section="contact">CONTACT</button>
+  </nav>
+
+  <aside class="minimap">
+    <div><span>WORLD MAP</span><b id="coordinates">000 · 000</b></div>
+    <canvas id="mini-map" width="200" height="140"></canvas>
+  </aside>
+
+  <aside class="controls">
+    <strong>FLIGHT CONTROLS</strong>
+    <div><kbd>W S</kbd><span>Forward / reverse</span></div>
+    <div><kbd>A D</kbd><span>Strafe</span></div>
+    <div><kbd>← →</kbd><span>Turn</span></div>
+    <div><kbd>SPACE CTRL</kbd><span>Ascend / descend</span></div>
+    <div><kbd>SHIFT</kbd><span>Boost</span></div>
+    <div><kbd>E</kbd><span>Tractor beam</span></div>
+    <div><kbd>C</kbd><span>Change camera</span></div>
+  </aside>
+
+  <section class="flight-status">
+    <div><small>SPEED</small><strong id="speed">000</strong><small>KM/H</small></div>
+    <span></span>
+    <div><small>TARGET</small><strong id="target-name">SEARCHING</strong></div>
+  </section>
+
+  <button class="beam-prompt" id="beam-prompt" type="button" hidden>
+    <kbd>E</kbd><span><small>TRACTOR LOCK</small><strong id="prompt-name"></strong></span>
+  </button>
+
+  <aside class="beam-panel" id="beam-panel" hidden>
+    <small>LIVE PROJECT</small>
+    <strong id="beam-name"></strong>
+    <button type="button" id="expand-project">EXPAND PREVIEW</button>
+    <a id="visit-project" target="_blank" rel="noopener noreferrer">OPEN WEBSITE</a>
+    <button type="button" id="release-beam">RELEASE</button>
+  </aside>
+
+  <section class="intro" id="intro">
+    <p>INTERACTIVE DEVELOPER PORTFOLIO</p>
+    <h1>Explore the city.<br><em>Discover the work.</em></h1>
+    <span>Fly above ten live projects, move through the districts, and collect checkpoint gates.</span>
+    <div>
+      <button type="button" id="start-flying">START FLYING</button>
+      <button type="button" id="open-challenges">CHALLENGES</button>
+    </div>
+  </section>
+
+  <aside class="challenge-panel" id="challenge-panel" hidden>
+    <header><strong>CHALLENGES</strong><button type="button" id="close-challenges">×</button></header>
+    <button type="button" data-challenge="flight"><b>01</b><span><strong>CHECKPOINT FLIGHT</strong><small>Pass 5 gates</small></span></button>
+    <button type="button" data-challenge="landmarks"><b>02</b><span><strong>LANDMARK HUNT</strong><small>Discover 4 landmarks</small></span></button>
+    <button type="button" data-challenge="tractor"><b>03</b><span><strong>TRACTOR TRAINING</strong><small>Lock 3 projects</small></span></button>
+    <p id="challenge-progress">NO ACTIVE CHALLENGE</p>
+    <button type="button" id="restart-challenge" hidden>RESTART</button>
+  </aside>
+
+  <div class="toast" id="toast" role="status"><small>DISCOVERY</small><strong id="toast-text"></strong></div>
+  <div class="loading" id="loading"><span>KR</span><p>ASSEMBLING THE CITY</p><i></i></div>
+  <div class="pause" id="pause" hidden>
+    <p>FLIGHT PAUSED</p>
+    <h2>SAUCER HOLD</h2>
+    <button type="button" id="resume-button">RETURN TO FLIGHT</button>
+  </div>
+
+  <dialog id="info-dialog">
+    <header><div><small id="info-kicker"></small><h2 id="info-title"></h2></div><button type="button" data-close>×</button></header>
+    <p id="info-description"></p>
+    <div id="info-skills" hidden>
+      <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Three.js</span><span>Web Games</span><span>Creative Development</span>
+    </div>
+    <a id="info-link" target="_blank" rel="noopener noreferrer" hidden>VISIT GITHUB</a>
+  </dialog>
+
+  <dialog id="project-dialog">
+    <header><div><small id="project-kicker"></small><h2 id="project-title"></h2></div><button type="button" data-close>×</button></header>
+    <p id="project-description"></p>
+    <iframe id="project-frame" title="Live project preview"></iframe>
+    <footer><span>LIVE PROJECT PREVIEW</span><a id="project-link" target="_blank" rel="noopener noreferrer">OPEN WEBSITE</a></footer>
+  </dialog>
+
+  <div class="touch-controls">
+    <div><button type="button" data-control="left">←</button><button type="button" data-control="forward">▲</button><button type="button" data-control="right">→</button></div>
+    <div><button type="button" data-control="ascend">↑</button><button type="button" data-control="descend">↓</button><button type="button" id="touch-beam">◎</button></div>
+  </div>
+</body>
+</html>
